@@ -187,7 +187,9 @@ const pageTitle = 'Участие';
           body: new FormData(form),
         });
         if (resp.ok) {
-          window.location.href = '/participate/';
+          status.textContent = 'Спасибо! Заявка отправлена, мы напишем тебе на email.';
+          form.reset();
+          updateTotal();
         } else {
           status.textContent = 'Не получилось отправить. Попробуй ещё раз или напиши нам.';
           btn.disabled = false;
