@@ -6,17 +6,16 @@ const pageTitle = 'Участие';
   <section >
     <p>на самом деле даже не билет, а взнос на покрытие расходов</p>
     <ul>
-      <li><s><b>early bird</b> — <b>120 евро</b>; ранний заезд в пятницу — <b>+35 евро</b>; привести +1 — <b>+60 евро</b></s> <i>(sold out)</i></li>
-      <li><s><b>обычная цена</b> — <b>130 евро</b>, ранний заезд в пятницу — <b>+45 евро</b>; привести +1 — <b>+70 евро</b></s> <i>(sold out)</i></li>
-      <li><b>Last Call</b> — <b>145 евро</b>; привести +1 — <b>+80 евро</b></li>
-      <li><s><b>VIP</b>: early bird — <b>350 евро</b>, затем обычная цена — <b>380 евро</b></s> <i>(sold out)</i></li>
+      <li><b>early bird</b> — <b>125 евро</b>; ранний заезд в пятницу — <b>+45 евро</b>; привести +1 — <b>+65 евро</b> <i></i></li>
+      <li><b>обычная цена</b> — <b>135 евро</b>, ранний заезд в пятницу — <b>+55 евро</b>; привести +1 — <b>+70 евро</b> <i></i></li>
+      <li><b>VIP</b>: early bird (первые успевшие) — <b>380 евро</b>, затем обычная цена — <b>420 евро</b>< <i></i></li>
     </ul>
 
-    <p><b>Early bird</b> и <b>VIP</b> уже sold out. Остальные опции показаны ниже, чтобы было понятно, как дальше будут расти цены.</p>
-    <p><b>+1</b> — это только на дневное время субботы, еда, напитки, доклады, все развлечения, без возможности остаться в ночь на воскресенье. Ночь пт/сб можно добавить и себе, и твоему/твоей +1.</p>
+    <p><b>+1</b> — это только на дневное время субботы, еда, напитки, доклады, все развлечения, без возможности остаться в ночь на воскресенье для +1 (можно добавить позже при желании и наличии мест.),
+      Ночь пт/сб можно добавить и себе, и твоему/твоей +1 (Но может сразу вип?)</p>
 
     <p>Мы пока маленькие и не раскрученные, поэтому мы проводим конфу под эгидой встречи друзей,
-      где все скидываются на аренду дома и еду. Деньги можно закинуть нашим<a href="/contacts/">оргам.</a></p>
+      где все скидываются на аренду дома и еду. Деньги можно закинуть нашим<a href="/contacts/"> оргам.</a></p>
 
     <details class="apply-dropdown">
       <summary>Присоединиться к конференции</summary>
@@ -40,34 +39,38 @@ const pageTitle = 'Участие';
           <fieldset>
             <legend>Мой план:</legend>
             <div class="options">
-              <label class="option is-disabled" aria-disabled="true">
-                <input type="radio" name="plan" value="early" disabled />
-                <span class="title"><s>early bird (120€)</s> (sold out)</span>
+              <label class="option early">
+                <input type="radio" name="plan" value="early" />
+                <span class="title">early bird (125€)</span>
               </label>
-
-              <label class="option vip is-disabled" aria-disabled="true">
-                <input type="radio" name="plan" value="vip" disabled />
-                <span class="title"><s>VIP early bird (350€)</s> (sold out)</span>
+            
+              <label class="option vip early">
+                <input type="radio" name="plan" value="vip_early" />
+                <span class="title">VIP early bird (380€)</span>
               </label>
-
-              <label class="option">
+            
+              <label class="option normal">
                 <input type="radio" name="plan" value="regular" required />
-                <span class="title">основной билет (145€)</span>
-                <span class="note">доступно сейчас, +80€ за +1; пятница уже продана</span>
+                <span class="title">основной билет (135€)</span>
+              </label>
+            
+              <label class="option vip">
+                <input type="radio" name="plan" value="vip" />
+                <span class="title">VIP (420€)</span>
               </label>
             </div>
 
             <div id="regularAddons" class="addons" hidden>
-              <p class="addons-title">Допы к обычному билету:</p>
+              <p class="addons-title">Допы к билету:</p>
               <label class="addon-option">
                 <input type="checkbox" name="plus_one" value="yes" />
-                <span>добавить +1 на субботу (+80€)</span>
+                <span>добавить +1 на субботу</span>
               </label>
               <p class="addons-note">+1 приходит только на субботу и без ночёвки с субботы на воскресенье.</p>
               <label class="addon-option addon-inline">
-                <input type="checkbox" name="friday_addon_enabled" value="yes" disabled />
-                <span><s>добавить ранний заезд в пятницу</s> (sold out)</span>
-                <select name="friday_addon_count" disabled>
+                <input type="checkbox" name="friday_addon_enabled" value="yes" />
+                <span>добавить ранний заезд в пятницу (Указать количество)</span>
+                <select name="friday_addon_count">
                   <option value="1">1</option>
                   <option value="2">2</option>
                 </select>
@@ -114,9 +117,12 @@ const pageTitle = 'Участие';
 </BaseLayout>
 
 <script>
-  const BASE_PRICE = { regular: 145 };
-  const REGULAR_ADDONS = { plus_one: 80 };
-
+  const BASE_PRICE = { early: 125, vip_early: 380, regular: 135, vip: 420 };
+  const ADDONS = {
+    early:   { plus_one: 65, friday: 45 },
+    regular: { plus_one: 70, friday: 55 },
+  };
+  
   function updateTotal() {
     const chosenValue = document.querySelector('input[name="plan"]:checked')?.value;
     const totalEl = document.getElementById('totalPrice');
@@ -125,28 +131,34 @@ const pageTitle = 'Участие';
     const fridayAddonEnabled = document.querySelector('input[name="friday_addon_enabled"]');
     const fridayAddonCount = document.querySelector('select[name="friday_addon_count"]');
     if (!totalEl || !addonsBlock || !plusOne || !fridayAddonEnabled || !fridayAddonCount) return;
-
-    const isRegular = chosenValue === 'regular';
-    addonsBlock.hidden = !isRegular;
-    plusOne.disabled = !isRegular;
-    fridayAddonEnabled.disabled = true;
-    fridayAddonCount.disabled = true;
-
-    if (!isRegular) {
+  
+    const addons = ADDONS[chosenValue]; // undefined для vip, vip_early и если план не выбран
+    const hasAddons = Boolean(addons);
+  
+    addonsBlock.hidden = !hasAddons;
+    plusOne.disabled = !hasAddons;
+    fridayAddonEnabled.disabled = !hasAddons;
+  
+    if (!hasAddons) {
       plusOne.checked = false;
+      fridayAddonEnabled.checked = false;
     }
-
-    fridayAddonEnabled.checked = false;
-    fridayAddonCount.value = '1';
-
+  
+    // количество активно только при отмеченной пятнице
+    fridayAddonCount.disabled = !fridayAddonEnabled.checked;
+    if (!fridayAddonEnabled.checked) fridayAddonCount.value = '1';
+  
     if (!chosenValue) {
       totalEl.textContent = '—';
       return;
     }
-
+  
     let total = BASE_PRICE[chosenValue] ?? 0;
-    if (isRegular && plusOne.checked) total += REGULAR_ADDONS.plus_one;
-
+    if (hasAddons && plusOne.checked) total += addons.plus_one;
+    if (hasAddons && fridayAddonEnabled.checked) {
+      total += addons.friday * Number(fridayAddonCount.value);
+    }
+  
     totalEl.textContent = `${total}€`;
   }
 
