@@ -190,6 +190,7 @@ const pageTitle = 'Участие';
           status.textContent = 'Спасибо! Заявка отправлена, мы напишем тебе на email.';
           form.reset();
           updateTotal();
+          btn.disabled = false;
         } else {
           status.textContent = 'Не получилось отправить. Попробуй ещё раз или напиши нам.';
           btn.disabled = false;
