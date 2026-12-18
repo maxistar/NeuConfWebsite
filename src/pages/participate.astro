@@ -8,7 +8,7 @@ const pageTitle = 'Участие';
     <ul>
       <li><b>early bird</b> — <b>125 евро</b>; ранний заезд в пятницу — <b>+45 евро</b>; привести +1 — <b>+65 евро</b> <i></i></li>
       <li><b>обычная цена</b> — <b>135 евро</b>, ранний заезд в пятницу — <b>+55 евро</b>; привести +1 — <b>+70 евро</b> <i></i></li>
-      <li><b>VIP</b>: early bird (первые успевшие) — <b>380 евро</b>, затем обычная цена — <b>420 евро</b></li>
+      <li><s><b>VIP</b>: early bird (первые успевшие) — <b>380 евро</b>, затем обычная цена — <b>420 евро</b></s> <i>(sold out)</i></li>
     </ul>
 
     <p><b>+1</b> — это только на дневное время субботы, еда, напитки, доклады, все развлечения, без возможности остаться в ночь на воскресенье для +1 (можно добавить позже при желании и наличии мест.),
@@ -45,8 +45,8 @@ const pageTitle = 'Участие';
               </label>
             
               <label class="option vip early">
-                <input type="radio" name="plan" value="vip_early" />
-                <span class="title">VIP early bird (380€)</span>
+                <input type="radio" name="plan" value="vip_early" disabled />
+                <span class="title"><s>VIP early bird (380€)</s> (sold out)</span>
               </label>
             
               <label class="option normal">
@@ -55,8 +55,8 @@ const pageTitle = 'Участие';
               </label>
             
               <label class="option vip">
-                <input type="radio" name="plan" value="vip" />
-                <span class="title">VIP (420€)</span>
+                <input type="radio" name="plan" value="vip" disabled />
+                <span class="title"><s>VIP (420€)</s> (sold out)</span>
               </label>
             </div>
 
